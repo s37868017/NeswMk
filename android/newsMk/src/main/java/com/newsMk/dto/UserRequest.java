@@ -4,6 +4,7 @@ package com.newsMk.dto;
 public class UserRequest {
     private String login;
     private String email;
+    private String password;
 
     public String getLogin() {
         return login;
@@ -19,5 +20,13 @@ public class UserRequest {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

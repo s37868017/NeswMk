@@ -50,7 +50,7 @@ public class SentActivity extends AppCompatActivity {
                 })
                 .build();
         retrofit = new Retrofit.Builder()
-                .baseUrl("http://**,***,**,***:8080/")
+                .baseUrl("http://**.***.**.***:8080/")
                 .client(client)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();

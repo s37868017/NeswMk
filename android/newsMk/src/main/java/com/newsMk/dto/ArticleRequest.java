@@ -13,6 +13,10 @@ public class ArticleRequest {
         this.title = title;
     }
 
+    public String getIntro() {
+        return intro;
+    }
+
     public void setIntro(String intro) {
         this.intro = intro;
     }

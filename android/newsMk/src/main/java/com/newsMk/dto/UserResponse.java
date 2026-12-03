@@ -37,7 +37,15 @@ public class UserResponse {
         return roles;
     }
 
+    public void setRoles(Set<String> roles) {
+        this.roles = roles;
+    }
+
     public Long getArticlesCount() {
         return articlesCount;
+    }
+
+    public void setArticlesCount(Long articlesCount) {
+        this.articlesCount = articlesCount;
     }
 }

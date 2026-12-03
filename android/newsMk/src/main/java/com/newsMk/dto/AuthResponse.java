@@ -3,10 +3,14 @@ package com.newsMk.dto;
 public class AuthResponse {
     private String token;
     private String role;
-    private Long id;
+    private Long id; // Добавлено для соответствия Authorization.java
 
     public String getToken() {
         return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 
     public String getRole() {

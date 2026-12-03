@@ -6,6 +6,9 @@ public class ArticleResponse {
     private String intro;
     private String text;
     private String userName;
+//    private LocalDateTime createdAt;
+//    @SerializedName("createdAt")
+//    private LocalDateTime createdAt;
     private String createdAt;
     private Long userId;
 
@@ -29,6 +32,10 @@ public class ArticleResponse {
         return intro;
     }
 
+    public void setIntro(String intro) {
+        this.intro = intro;
+    }
+
     public String getText() {
         return text;
     }
@@ -37,15 +44,32 @@ public class ArticleResponse {
         this.text = text;
     }
 
+//    public LocalDateTime getCreatedAt() {
+//        return createdAt;
+//    }
     public String getCreatedAt() {
         return createdAt;
+    }
+
+//    public void setCreatedAt(LocalDateTime createdAt) {
+//        this.createdAt = createdAt;
+//    }
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
     }
 
     public Long getUserId() {
         return userId;
     }
 
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
     public String getUserName() {
         return userName;
+    }
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 }

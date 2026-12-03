@@ -29,6 +29,9 @@ public interface ApiService {
     @GET("/api/articles")
     Call<List<ArticleResponse>> getArticles();
 
+    @GET("/api/articles/{id}")
+    Call<ArticleResponse> getArticle(@Path("id") Long id);
+
     @POST("/api/articles")
     Call<ArticleResponse> createArticle(@Body ArticleRequest request);
 
@@ -49,4 +52,7 @@ public interface ApiService {
 
     @DELETE("/api/users/{userId}")
     Call<Void> deleteUser(@Path("userId") Long userId);
+
+    @GET("/api/users/exists/{login}")
+    Call<Boolean> isUserExists(@Path("login") String login);
 }

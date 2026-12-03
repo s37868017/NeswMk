@@ -67,7 +67,7 @@ public class EditActivity extends AppCompatActivity {
                 .create();
 
         retrofit = new Retrofit.Builder()
-                .baseUrl("http://**,***,**,***:8080/")
+                .baseUrl("http://**.***.**.***:8080/")
                 .client(client)
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .build();
@@ -88,6 +88,7 @@ public class EditActivity extends AppCompatActivity {
         String introUpdate= editIntro.getText().toString();
         String textUpdate= editText.getText().toString();
         Long articleId= Long.parseLong(id);
+
         ArticleRequest request = new ArticleRequest();
         request.setTitle(titleUpdate);
         request.setIntro(introUpdate);

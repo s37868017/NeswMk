@@ -60,7 +60,7 @@ public class TextActivity extends AppCompatActivity {
                 .build();
 
         retrofit = new Retrofit.Builder()
-                .baseUrl("http://**,***,**,***:8080/")
+                .baseUrl("http://**.***.**.***:8080/")
                 .client(client)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
@@ -167,6 +167,10 @@ public class TextActivity extends AppCompatActivity {
 
     private void showToast(){
         Toast.makeText(this,"Проверьте соединение",Toast.LENGTH_SHORT).show();
+    }
+
+    private void showToastId(){
+        Toast.makeText(this,id,Toast.LENGTH_SHORT).show();
     }
 
     private void showToastSuccessfull(){

@@ -55,7 +55,7 @@ public class RegAuth extends AppCompatActivity {
                 .build();
 
         retrofit = new Retrofit.Builder()
-                .baseUrl("http://**,***,**,***:8080/")
+                .baseUrl("http://**.***.**.***:8080/")
                 .client(client)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
@@ -84,7 +84,7 @@ public class RegAuth extends AppCompatActivity {
             RegisterRequest request = new RegisterRequest();
             request.setLogin(login);
             request.setEmail(email);
-            request.setPassword(password); // Сервер хэширует BCrypt
+            request.setPassword(password);
 
             apiService.register(request).enqueue(new Callback<Void>() {
                 @Override

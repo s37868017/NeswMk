@@ -41,6 +41,7 @@ public class PublicationAdapter extends RecyclerView.Adapter<PublicationAdapter.
         this.onItemClickListener = listener;
     }
 
+
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Map<String, String> item = data.get(position);
         holder.title.setText(item.get("title"));

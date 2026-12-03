@@ -95,7 +95,7 @@ public class ShowUser extends AppCompatActivity {
                 .build();
 
         retrofit = new Retrofit.Builder()
-                .baseUrl("http://**,***,**,***:8080/")
+                .baseUrl("http://**.***.**.***:8080/")
                 .client(client)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
@@ -166,6 +166,7 @@ public class ShowUser extends AppCompatActivity {
                     if (!publicationList.isEmpty()) {
                         publicationAdapter.notifyDataSetChanged();
 
+                        // Обработчик клика по элементу
                         publicationAdapter.setOnItemClickListener(position -> {
                             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yy HH:mm");
                             try {
@@ -280,7 +281,7 @@ public class ShowUser extends AppCompatActivity {
                 } else {
                     startActivity(new Intent(ShowUser.this, AdminPanel.class));
                     finish();
-                    Toast.makeText(ShowUser.this, "Профиль обновлён, без изменения роли", Toast.LENGTH_LONG).show();
+                    Toast.makeText(ShowUser.this, "Профиль обновлён, но роль не изменилась", Toast.LENGTH_LONG).show();
                 }
             }
 
@@ -338,15 +339,15 @@ public class ShowUser extends AppCompatActivity {
         Toast.makeText(this,"Изменено",Toast.LENGTH_SHORT).show();
     }
     private void showOnFailure(){
-        Toast.makeText(this, "Что то пошло не так при изменении данных пользователя", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Нет соединения с сервером", Toast.LENGTH_SHORT).show();
     }
 
     private void showElse(){
-        Toast.makeText(this, "Не получилось удалить пользователя", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Ошибка удаления", Toast.LENGTH_SHORT).show();
     }
 
     private void showOnFailure1(){
-        Toast.makeText(this, "Что то пошло не так при обновлении роли пользователя", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Ошибка связи с сервером", Toast.LENGTH_SHORT).show();
     }
 
     private void showToastCheckConnect() {

@@ -47,16 +47,13 @@ public class MainActivity extends AppCompatActivity {
 
     private static String login, role;
     private static int idUserActiv;
-
     public static String sItem, sTitle, sText, sCD;
-
     private List<Map<String, String>> datalist = new ArrayList<>();
     private ArticleAdapter articleAdapter;
     private RecyclerView newsList;
     private FloatingActionButton toSent_btn;
     private TextView nameUser;
     private SwipeRefreshLayout swipeRefreshLayout;
-
     private Retrofit retrofit;
     private ApiService apiService;
 
@@ -115,7 +112,7 @@ public class MainActivity extends AppCompatActivity {
                 .create();
 
         retrofit = new Retrofit.Builder()
-                .baseUrl("http://**,***,**,***:8080/")
+                .baseUrl("http://**.***.**.***:8080/")
                 .client(client)
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .build();
@@ -133,7 +130,7 @@ public class MainActivity extends AppCompatActivity {
             role = arguments.getString("role");
         }
 
-        // Обновляем UI в зависимости от авторизации
+        // Обновление UI в зависимости от авторизации
         showNameRestart();
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -244,6 +241,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // ==================== Меню Toolbar ====================
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main_menu, menu);
@@ -272,12 +270,12 @@ public class MainActivity extends AppCompatActivity {
                     .remove("*********")
                     .apply();
 
-            // Сбрасываем статические переменные
+            // Сброс статических переменных
             login = null;
             role = null;
             idUserActiv = 0;
 
-            // Полностью перезапускаем MainActivity как новую
+            // Перезапускаем MainActivity как новую
             Intent intent = new Intent(this, MainActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -288,5 +286,9 @@ public class MainActivity extends AppCompatActivity {
         }
 
         return super.onOptionsItemSelected(item);
+    }
+
+    private void showToast() {
+        Toast.makeText(this, "Проверьте соединение", Toast.LENGTH_SHORT).show();
     }
 }
